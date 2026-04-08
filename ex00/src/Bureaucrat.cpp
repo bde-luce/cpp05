@@ -1,0 +1,87 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Bureaucrat.cpp                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bde-luce <bde-luce@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/11 15:50:14 by bde-luce          #+#    #+#             */
+/*   Updated: 2026/03/11 15:50:14 by bde-luce         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../inc/Bureaucrat.hpp"
+#include <iostream>
+
+Bureaucrat :: Bureaucrat()
+	: m_name ("Default"), m_grade (150)
+{
+
+}
+
+Bureaucrat :: Bureaucrat(const std :: string& name, int grade)
+	: m_name (name), m_grade (grade)
+{
+	if (m_grade < 1)
+		throw GradeTooHighException();
+	else if (m_grade > 150)
+		throw GradeTooLowException();
+}
+
+Bureaucrat :: Bureaucrat(const Bureaucrat& other)
+	: m_name (other.m_name), m_grade(other.m_grade)
+{
+
+}
+
+Bureaucrat& Bureaucrat :: operator=(const Bureaucrat& other)
+{
+	if (this != &other)
+		m_grade = other.m_grade;
+
+	return *this;
+}
+
+Bureaucrat :: ~Bureaucrat()
+{
+
+}
+
+const std :: string& Bureaucrat :: getName() const
+{
+	return m_name;
+}
+
+int	Bureaucrat :: getGrade() const
+{
+	return m_grade;
+}
+
+void	Bureaucrat :: incGrade()
+{
+	if (m_grade == 1)
+		throw GradeTooHighException();
+	m_grade--;
+}
+
+void	Bureaucrat :: decGrade()
+{
+	if (m_grade == 150)
+		throw GradeTooLowException();
+	m_grade++;
+}
+
+const char* Bureaucrat :: GradeTooHighException :: what() const throw()
+{
+	return "Grade is too high (max: 1)";
+}
+
+const char* Bureaucrat :: GradeTooLowException :: what() const throw()
+{
+	return "Grade is too low (min: 150)";
+}
+
+std :: ostream& operator<<(std :: ostream& out, const Bureaucrat& bureaucrat)
+{
+	return (out << bureaucrat.getName() << ", bureaucrat grade " <<  bureaucrat.getGrade() << ".");
+}
